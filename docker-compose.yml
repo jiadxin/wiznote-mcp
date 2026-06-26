@@ -1,0 +1,40 @@
+services:
+  wiznote-mcp:
+    image: jiadxin/wiznote-mcp
+    build:
+      context: .
+      args:
+        - HTTPS_PROXY=${HTTPS_PROXY:-}
+    container_name: wiznote-mcp
+    restart: unless-stopped
+    ports:
+      - "${WIZNOTE_PORT:-8080}:${WIZNOTE_PORT:-8080}"
+      - "${CLOAKBROWSER_MANAGER_PORT:-8081}:${CLOAKBROWSER_MANAGER_PORT:-8081}"
+    volumes:
+      - wiznote-data:/data
+    environment:
+      - TZ=Asia/Shanghai
+      - WIZNOTE_USERNAME=${WIZNOTE_USERNAME:?error}
+      - WIZNOTE_PASSWORD=${WIZNOTE_PASSWORD:?error}
+      - WIZNOTE_AS_URL=${WIZNOTE_AS_URL:-https://as.wiz.cn}
+      - WIZNOTE_PORT=${WIZNOTE_PORT:-8080}
+      - WIZNOTE_INDEX_DIR=${WIZNOTE_INDEX_DIR:-/data/index}
+      - CLOAKBROWSER_DATA_DIR=/data
+      - WIZNOTE_READ_ONLY=${WIZNOTE_READ_ONLY:-false}
+      - HTTPS_PROXY=${HTTPS_PROXY:-}
+      - HTTP_PROXY=${HTTP_PROXY:-}
+    healthcheck:
+      test: ["CMD", "python3", "-c",
+             "import http.client as h; import sys; c=h.HTTPConnection('127.0.0.1',8080,timeout=5); c.request('GET','/health'); r=c.getresponse(); sys.exit(0 if r.status==200 else 1)"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 15s
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  wiznote-data:
