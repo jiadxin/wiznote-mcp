@@ -2,33 +2,34 @@
 
 为知笔记 (WizNote) 的 MCP (Model Context Protocol) 服务，为 AI 提供语义搜索和知识整理、管理笔记、「剪藏」网页的能力。
 
-## 23 个 MCP 工具
+## 24 个 MCP 工具
 
 | # | 工具 | 用途 |
 |---|------|------|
 | 1 | `wiznote_kb_list` | 列出知识库 |
-| 2 | `wiznote_category_list` | 列出文件夹 |
-| 3 | `wiznote_category_create` | 创建文件夹 |
-| 4 | `wiznote_note_list` | 列出笔记（分页、排序） |
-| 5 | `wiznote_note_get` | 获取笔记完整内容 |
-| 6 | `wiznote_note_create` | 创建笔记 |
-| 7 | `wiznote_note_update` | 更新笔记/移动目录/设置标签 |
-| 8 | `wiznote_note_delete` | 删除笔记 |
-| 9 | `wiznote_note_search` | BM25 全文搜索（模糊/短语/布尔/Chunk） |
-| 10 | `wiznote_tag_list` | 列出所有标签 |
-| 11 | `wiznote_tag_create` | 创建标签（支持层级） |
-| 12 | `wiznote_tag_rename` | 重命名标签 |
-| 13 | `wiznote_tag_delete` | 删除标签 |
-| 14 | `wiznote_note_list_by_tag` | 按标签列出笔记 |
-| 15 | `wiznote_clip` | 剪藏 — 原始网页保存 |
-| 16 | `wiznote_save_content` | 剪藏 — AI 处理后保存 |
-| 17 | `wiznote_batch_read` | 剪藏 — 读取网页供 AI 处理 |
-| 18 | `wiznote_organize` | 整理笔记 — 列出目录笔记供分类 |
-| 19 | `wiznote_note_batch_get` | 批量并发获取笔记内容 |
-| 20 | `wiznote_export_category` | 导出目录为 Markdown 合集 |
-| 21 | `wiznote_recent_changes` | 最近变更追踪（N 天内） |
-| 22 | `wiznote_category_rename` | 重命名文件夹 |
-| 23 | `wiznote_normalize` | 笔记规范化的数据准备 |
+| 2 | `wiznote_kb_overview` | 知识库概览（笔记数+目录结构+标签数） |
+| 3 | `wiznote_category_list` | 列出文件夹 |
+| 4 | `wiznote_category_create` | 创建文件夹 |
+| 5 | `wiznote_note_list` | 列出笔记（分页、排序） |
+| 6 | `wiznote_note_get` | 获取笔记完整内容 |
+| 7 | `wiznote_note_create` | 创建笔记 |
+| 8 | `wiznote_note_update` | 更新笔记/移动目录/设置标签 |
+| 9 | `wiznote_note_delete` | 删除笔记 |
+| 10 | `wiznote_note_search` | BM25 全文搜索（模糊/短语/布尔/Chunk） |
+| 11 | `wiznote_tag_list` | 列出所有标签 |
+| 12 | `wiznote_tag_create` | 创建标签（支持层级） |
+| 13 | `wiznote_tag_rename` | 重命名标签 |
+| 14 | `wiznote_tag_delete` | 删除标签 |
+| 15 | `wiznote_note_list_by_tag` | 按标签列出笔记 |
+| 16 | `wiznote_clip` | 剪藏 — 原始网页保存 |
+| 17 | `wiznote_save_content` | 剪藏 — AI 处理后保存 |
+| 18 | `wiznote_batch_read` | 剪藏 — 读取网页供 AI 处理 |
+| 19 | `wiznote_organize` | 整理笔记 — 列出目录笔记供分类 |
+| 20 | `wiznote_note_batch_get` | 批量并发获取笔记内容 |
+| 21 | `wiznote_export_category` | 导出目录为 Markdown 合集 |
+| 22 | `wiznote_recent_changes` | 最近变更追踪（N 天内） |
+| 23 | `wiznote_category_rename` | 重命名文件夹 |
+| 24 | `wiznote_normalize` | 笔记规范化的数据准备 |
 
 ---
 
@@ -313,7 +314,9 @@ go build -o wiznote-mcp ./cmd/wiznote-mcp/
 | `WIZNOTE_SYNC_DELETION_INTERVAL_HOURS` | `168` | T3 删除检测周期 |
 | `WIZNOTE_SYNC_DELETION_SAMPLE_COUNT` | `100` | T3 采样数 |
 | `WIZNOTE_READ_ONLY` | `false` | 只读模式（禁用所有写入/删除工具）|
-| `HTTPS_PROXY` | — | 代理 |
+| `WIZNOTE_READ_CATEGORIES` | `["/"]` | 读权限目录范围（JSON 数组，前缀匹配）|
+| `WIZNOTE_WRITE_CATEGORIES` | `["/网页收藏/"]` | 写权限目录范围（JSON 数组，前缀匹配）|
+| `HTTPS_PROXY` | — | 代理（下载 CloakBrowser）|
 | `CLOAKBROWSER_DATA_DIR` | `/data` | Manager profile 数据目录 |
 
 ---
