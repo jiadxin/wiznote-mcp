@@ -2,16 +2,16 @@
 
 为知笔记 (WizNote) 的 MCP (Model Context Protocol) 服务，为 AI 提供语义搜索和知识整理、管理笔记、「剪藏」网页的能力。
 
-## 24 个 MCP 工具
+## 26 个 MCP 工具
 
 | # | 工具 | 用途 |
 |---|------|------|
 | 1 | `wiznote_kb_list` | 列出知识库 |
-| 2 | `wiznote_kb_overview` | 知识库概览（笔记数+目录结构+标签数） |
-| 3 | `wiznote_category_list` | 列出文件夹 |
+| 2 | `wiznote_kb_overview` | 知识库概览（笔记数+目录结构+标签数+权限） |
+| 3 | `wiznote_category_list` | 列出文件夹（含 readable/writable 标记） |
 | 4 | `wiznote_category_create` | 创建文件夹 |
 | 5 | `wiznote_note_list` | 列出笔记（分页、排序） |
-| 6 | `wiznote_note_get` | 获取笔记完整内容 |
+| 6 | `wiznote_note_get` | 获取笔记完整内容（支持图片内联） |
 | 7 | `wiznote_note_create` | 创建笔记 |
 | 8 | `wiznote_note_update` | 更新笔记/移动目录/设置标签 |
 | 9 | `wiznote_note_delete` | 删除笔记 |
@@ -30,6 +30,8 @@
 | 22 | `wiznote_recent_changes` | 最近变更追踪（N 天内） |
 | 23 | `wiznote_category_rename` | 重命名文件夹 |
 | 24 | `wiznote_normalize` | 笔记规范化的数据准备 |
+| 25 | `wiznote_download_resource` | 下载笔记资源（图片/CSS等） |
+| 26 | `wiznote_sync_now` | 手动触发增量同步（T1+T2） |
 
 ---
 
@@ -320,7 +322,36 @@ go build -o wiznote-mcp ./cmd/wiznote-mcp/
 | `CLOAKBROWSER_DATA_DIR` | `/data` | Manager profile 数据目录 |
 
 ---
+## 目录权限控制
 
+支持通过环境变量限制 MCP 工具可操作的知识库目录范围：
+
+```env
+# 读权限：控制搜索、浏览、导出等只读操作的目录范围
+WIZNOTE_READ_CATEGORIES=["/"]          # 默认全部可读
+
+# 写权限：控制创建、修改、删除等写操作的目录范围  
+WIZNOTE_WRITE_CATEGORIES=["/网页收藏/"] # 默认仅允许网页收藏目录
+
+# 示例
+WIZNOTE_READ_CATEGORIES=["/Linux/","/编程/"]  # 只能搜索和浏览这两个目录
+WIZNOTE_WRITE_CATEGORIES="/网页收藏/"          # 单值不需要数组括号
+WIZNOTE_WRITE_CATEGORIES=[]                     # 空数组=拒绝所有写操作
+```
+
+| 工具类别 | 校验方式 | 说明 |
+|----------|----------|------|
+| 只读（有 category 参数） | 输入校验 | `note_list`、`export_category` 等在调用 API 前校验 |
+| 只读（无 category 参数） | 后置过滤 | `note_get`、`note_batch_get`、`note_list_by_tag` 等拉取后过滤 |
+| 只读（搜索） | BM25结果过滤 + API 扫描限制 | `note_search` BM25 路径过滤结果，fallback 路径限制扫描目录 |
+| 只读（目录列表） | 返回结果过滤 | `category_list`、`kb_overview` 只显示可见目录 |
+| 写入（有 category 参数） | 输入校验 | `note_create`、`clip`、`save_content` 等在入口拦截 |
+| 写入（无 category 参数） | 先查后验 | `note_delete`、`note_update` 先调 `GetNoteInfo` 获取当前目录再校验 |
+| 整理/规范化 | 双重校验（读+写） | `organize`、`normalize` 要求 source 同时具备读写权限 |
+
+匹配规则：前缀匹配。`"/网页收藏/"` 匹配 `/网页收藏/AI处理/` 等所有子目录。`"/"` 匹配所有目录。
+
+---
 
 
 ## 其他说明
