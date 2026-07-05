@@ -2,7 +2,7 @@
 
 为知笔记 (WizNote) 的 MCP (Model Context Protocol) 服务，为 AI 提供语义搜索和知识整理、管理笔记、「剪藏」网页的能力。
 
-## 26 个 MCP 工具
+## 27 个 MCP 工具
 
 | # | 工具 | 用途 |
 |---|------|------|
@@ -30,8 +30,9 @@
 | 22 | `wiznote_recent_changes` | 最近变更追踪（N 天内） |
 | 23 | `wiznote_category_rename` | 重命名文件夹 |
 | 24 | `wiznote_normalize` | 笔记规范化的数据准备 |
-| 25 | `wiznote_download_resource` | 下载笔记资源（图片/CSS等） |
-| 26 | `wiznote_sync_now` | 手动触发增量同步（T1+T2） |
+| 25 | `wiznote_download_image` | 下载笔记图片（MCP ImageContent） |
+| 26 | `wiznote_download_attachment` | 下载笔记附件（PDF/Office等） |
+| 27 | `wiznote_sync_now` | 手动触发增量同步（T1+T2） |
 
 ---
 
