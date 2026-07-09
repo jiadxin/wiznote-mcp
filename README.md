@@ -2,7 +2,7 @@
 
 为知笔记 (WizNote) 的 MCP (Model Context Protocol) 服务，为 AI 提供语义搜索和知识整理、管理笔记、「剪藏」网页的能力。
 
-## 27 个 MCP 工具
+## 33 个 MCP 工具
 
 | # | 工具 | 用途 |
 |---|------|------|
@@ -13,7 +13,7 @@
 | 5 | `wiznote_note_list` | 列出笔记（分页、排序） |
 | 6 | `wiznote_note_get` | 获取笔记完整内容（支持图片内联） |
 | 7 | `wiznote_note_create` | 创建笔记 |
-| 8 | `wiznote_note_update` | 更新笔记/移动目录/设置标签 |
+| 8 | `wiznote_note_update` | 更新笔记正文（HTML内容、作者、关键词） |
 | 9 | `wiznote_note_delete` | 删除笔记 |
 | 10 | `wiznote_note_search` | BM25 全文搜索（模糊/短语/布尔/Chunk） |
 | 11 | `wiznote_tag_list` | 列出所有标签 |
@@ -30,9 +30,15 @@
 | 22 | `wiznote_recent_changes` | 最近变更追踪（N 天内） |
 | 23 | `wiznote_category_rename` | 重命名文件夹 |
 | 24 | `wiznote_normalize` | 笔记规范化的数据准备 |
-| 25 | `wiznote_download_image` | 下载笔记图片（MCP ImageContent） |
-| 26 | `wiznote_download_attachment` | 下载笔记附件（PDF/Office等） |
-| 27 | `wiznote_sync_now` | 手动触发增量同步（T1+T2） |
+| 25 | `wiznote_note_move` | 移动笔记到其他目录（含协作笔记） |
+| 26 | `wiznote_note_rename` | 重命名笔记（含协作笔记） |
+| 27 | `wiznote_note_set_tags` | 设置笔记标签（含协作笔记） |
+| 28 | `wiznote_note_attachments` | 列出笔记附件（不含 HTML） |
+| 29 | `wiznote_attachment_upload` | 上传附件到笔记 |
+| 30 | `wiznote_attachment_delete` | 删除笔记附件 |
+| 31 | `wiznote_download_image` | 下载笔记图片（MCP ImageContent） |
+| 32 | `wiznote_download_attachment` | 下载笔记附件（MCP ResourceLink 直链） |
+| 33 | `wiznote_sync_now` | 手动触发增量同步（T1+T2） |
 
 ---
 
