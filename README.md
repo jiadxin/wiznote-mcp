@@ -2,7 +2,7 @@
 
 为知笔记 (WizNote) 的 MCP (Model Context Protocol) 服务，为 AI 提供语义搜索和知识整理、管理笔记、「剪藏」网页的能力。
 
-## 33 个 MCP 工具
+## 35 个 MCP 工具
 
 | # | 工具 | 用途 |
 |---|------|------|
@@ -11,8 +11,8 @@
 | 3 | `wiznote_category_list` | 列出文件夹（含 readable/writable 标记） |
 | 4 | `wiznote_category_create` | 创建文件夹 |
 | 5 | `wiznote_note_list` | 列出笔记（分页、排序） |
-| 6 | `wiznote_note_get` | 获取笔记完整内容（支持图片内联） |
-| 7 | `wiznote_note_create` | 创建笔记 |
+| 6 | `wiznote_note_get` | 获取笔记完整内容（协作笔记含图片原生渲染） |
+| 7 | `wiznote_note_create` | 创建笔记（3 种类型，不含协作笔记） |
 | 8 | `wiznote_note_update` | 更新笔记正文（HTML内容、作者、关键词） |
 | 9 | `wiznote_note_delete` | 删除笔记 |
 | 10 | `wiznote_note_search` | BM25 全文搜索（模糊/短语/布尔/Chunk） |
@@ -39,6 +39,8 @@
 | 31 | `wiznote_download_image` | 下载笔记图片（MCP ImageContent） |
 | 32 | `wiznote_download_attachment` | 下载笔记附件（MCP ResourceLink 直链） |
 | 33 | `wiznote_sync_now` | 手动触发增量同步（T1+T2） |
+| 34 | `wiznote_collab_to_markdown` | 协作笔记转换为可编辑 Markdown 笔记 |
+| 35 | `wiznote_tag_move` | 移动标签到其他父标签（标签层级重组） |
 
 ---
 
